@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.0.0** (`main`) · **22 patches** across **5 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.0.1** (`main`) · **22 patches** across **5 apps** · back to [README](README.md)
 
 ---
 
@@ -18,7 +18,7 @@
 
 ---
 
-## Opto (com.impresa.opta)
+## Opto SIC (com.impresa.opta)
 
 **Supported versions:** `4.6.3`
 

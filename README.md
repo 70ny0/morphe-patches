@@ -17,15 +17,16 @@ The patches are written against the exact versions listed below. Other versions 
 ## Patches
 
 <!-- PATCHES_START -->
-> **[v1.1.0](https://github.com/70ny0/morphe-patches/releases/tag/v1.1.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**22 patches** across **5 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.2.0](https://github.com/70ny0/morphe-patches/releases/tag/v1.2.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**32 patches** across **6 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
 | 1 | [**Expresso**](PATCHES.md#expresso-ptimpresapubexpresso) | 5 | `7.0.4` | [`pt.impresapub.expresso`](https://play.google.com/store/apps/details?id=pt.impresapub.expresso) |
 | 2 | [**Opto SIC**](PATCHES.md#opto-sic-comimpresaopta) | 6 | `4.6.3` | [`com.impresa.opta`](https://play.google.com/store/apps/details?id=com.impresa.opta) |
 | 3 | [**Público**](PATCHES.md#público-ptpublicoandroid) | 2 | `3.5.0`, `3.5.2` | [`pt.publico.android`](https://play.google.com/store/apps/details?id=pt.publico.android) |
-| 4 | [**RTP Play (Android TV)**](PATCHES.md#rtp-play-android-tv-ptrtpplay) | 7 | `1.0.70` | [`pt.rtp.play`](https://play.google.com/store/apps/details?id=pt.rtp.play) |
-| 5 | [**TVI Player**](PATCHES.md#tvi-player-ptioltviplayerandroidtv) | 2 | `2.0.12` | [`pt.iol.tviplayer.androidtv`](https://play.google.com/store/apps/details?id=pt.iol.tviplayer.androidtv) |
+| 4 | [**RTP Play**](PATCHES.md#rtp-play-ptrtpplay) | 10 | `2.0.75`, `2.0.76` | [`pt.rtp.play`](https://play.google.com/store/apps/details?id=pt.rtp.play) |
+| 5 | [**RTP Play (Android TV)**](PATCHES.md#rtp-play-android-tv-ptrtpplay) | 7 | `1.0.70` | [`pt.rtp.play`](https://play.google.com/store/apps/details?id=pt.rtp.play) |
+| 6 | [**TVI Player**](PATCHES.md#tvi-player-ptioltviplayerandroidtv) | 2 | `2.0.12` | [`pt.iol.tviplayer.androidtv`](https://play.google.com/store/apps/details?id=pt.iol.tviplayer.androidtv) |
 <!-- PATCHES_END -->
 
 ## Building

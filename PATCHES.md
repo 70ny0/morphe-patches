@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.1.0** (`main`) · **22 patches** across **5 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.2.0** (`main`) · **32 patches** across **6 apps** · back to [README](README.md)
 
 ---
 
@@ -41,6 +41,25 @@
 |---|---|
 | **Local subscriber** | Opens subscriber articles with no account: A local subscriber profile that exists only on the device, an anonymous API token the app keeps using, full article text in place of the paywall, print-edition covers that open the e-reader, a back button that returns to the previous page, and no ad or tracker requests from the app or its WebView. |
 | **Remove Firebase and analytics** | Neutralises Firebase Analytics, Crashlytics, Messaging, In-App Messaging, Sessions and DataTransport, so no analytics, crash reports or push tokens are collected or sent. |
+
+---
+
+## RTP Play (pt.rtp.play)
+
+**Supported versions:** `2.0.75` `2.0.76`
+
+| Patch | Details |
+|---|---|
+| **Bypass geo restriction** | Adds a Portugal client IP header to media requests so streams that are normally blocked outside Portugal play without a VPN. |
+| **Bypass playback rights check** | Treats every title as having online broadcast rights, so playback is never blocked by the client-side rights check. |
+| **Content loading support** | Adds a component the content-loading fix needs. |
+| **Continue watching on top** | Moves the continue-watching row to the top of the home screen, matching the TV layout. |
+| **Local guest account** | Runs the app as a signed-in guest with no RTP account. Favorites and continue watching are stored privately on the device and never synced to an RTP server. |
+| **Remove Didomi consent screen** | Skips the first-run Didomi privacy consent and preferences screens, so the app opens straight to its content with no consent prompt and no Didomi network traffic. |
+| **Remove Firebase and analytics** | Turns off Firebase Analytics, Crashlytics and Performance data collection, so no analytics, crash reports or performance traces are collected or sent. Push notifications are left working. |
+| **Remove ads** | Stops the Google Mobile Ads SDK from starting and keeps the app from attaching any video or audio preroll, so playback begins with no ads. |
+| **Remove tracking SDKs** | Stops the Gemius, Conviva and Chartbeat analytics from initialising or sending, so no audience, playback or usage tracking leaves the device. |
+| **Restore content loading** | A repackaged build otherwise fails to load content and video. This restores normal loading and playback. |
 
 ---
 

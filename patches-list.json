@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "patches": [
     {
       "name": "Block ads and tracking",
@@ -64,7 +64,34 @@
       "compatiblePackages": [
         {
           "packageName": "pt.rtp.play",
-          "name": "RTP Play (Android TV)",
+          "name": "RTP Play",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#1E9B4E",
+          "signatures": null,
+          "formFactor": "TV",
+          "targets": [
+            {
+              "version": "1.0.70",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Bypass geo restriction",
+      "description": "Adds a Portugal client IP header to media requests so streams that are normally blocked outside Portugal play without a VPN.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "pt.rtp.play",
+          "name": "RTP Play",
           "description": null,
           "apkFileType": "APKM",
           "appIconColor": "#1E9B4E",
@@ -72,7 +99,14 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.0.70",
+              "version": "2.0.75",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "2.0.76",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -91,7 +125,34 @@
       "compatiblePackages": [
         {
           "packageName": "pt.rtp.play",
-          "name": "RTP Play (Android TV)",
+          "name": "RTP Play",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#1E9B4E",
+          "signatures": null,
+          "formFactor": "TV",
+          "targets": [
+            {
+              "version": "1.0.70",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Bypass playback rights check",
+      "description": "Treats every title as having online broadcast rights, so playback is never blocked by the client-side rights check.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "pt.rtp.play",
+          "name": "RTP Play",
           "description": null,
           "apkFileType": "APKM",
           "appIconColor": "#1E9B4E",
@@ -99,7 +160,82 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.0.70",
+              "version": "2.0.75",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "2.0.76",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Content loading support",
+      "description": "Adds a component the content-loading fix needs.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "pt.rtp.play",
+          "name": "RTP Play",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#1E9B4E",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.0.75",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "2.0.76",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Continue watching on top",
+      "description": "Moves the continue-watching row to the top of the home screen, matching the TV layout.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "pt.rtp.play",
+          "name": "RTP Play",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#1E9B4E",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.0.75",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "2.0.76",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -145,7 +281,34 @@
       "compatiblePackages": [
         {
           "packageName": "pt.rtp.play",
-          "name": "RTP Play (Android TV)",
+          "name": "RTP Play",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#1E9B4E",
+          "signatures": null,
+          "formFactor": "TV",
+          "targets": [
+            {
+              "version": "1.0.70",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Local guest account",
+      "description": "Runs the app as a signed-in guest with no RTP account. Favorites and continue watching are stored privately on the device and never synced to an RTP server.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "pt.rtp.play",
+          "name": "RTP Play",
           "description": null,
           "apkFileType": "APKM",
           "appIconColor": "#1E9B4E",
@@ -153,7 +316,14 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.0.70",
+              "version": "2.0.75",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "2.0.76",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -260,7 +430,34 @@
       "compatiblePackages": [
         {
           "packageName": "pt.rtp.play",
-          "name": "RTP Play (Android TV)",
+          "name": "RTP Play",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#1E9B4E",
+          "signatures": null,
+          "formFactor": "TV",
+          "targets": [
+            {
+              "version": "1.0.70",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove Didomi consent screen",
+      "description": "Skips the first-run Didomi privacy consent and preferences screens, so the app opens straight to its content with no consent prompt and no Didomi network traffic.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "pt.rtp.play",
+          "name": "RTP Play",
           "description": null,
           "apkFileType": "APKM",
           "appIconColor": "#1E9B4E",
@@ -268,7 +465,14 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.0.70",
+              "version": "2.0.75",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "2.0.76",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -375,7 +579,34 @@
       "compatiblePackages": [
         {
           "packageName": "pt.rtp.play",
-          "name": "RTP Play (Android TV)",
+          "name": "RTP Play",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#1E9B4E",
+          "signatures": null,
+          "formFactor": "TV",
+          "targets": [
+            {
+              "version": "1.0.70",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove Firebase and analytics",
+      "description": "Turns off Firebase Analytics, Crashlytics and Performance data collection, so no analytics, crash reports or performance traces are collected or sent. Push notifications are left working.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "pt.rtp.play",
+          "name": "RTP Play",
           "description": null,
           "apkFileType": "APKM",
           "appIconColor": "#1E9B4E",
@@ -383,7 +614,14 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.0.70",
+              "version": "2.0.75",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "2.0.76",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -456,7 +694,34 @@
       "compatiblePackages": [
         {
           "packageName": "pt.rtp.play",
-          "name": "RTP Play (Android TV)",
+          "name": "RTP Play",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#1E9B4E",
+          "signatures": null,
+          "formFactor": "TV",
+          "targets": [
+            {
+              "version": "1.0.70",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove ads",
+      "description": "Stops the Google Mobile Ads SDK from starting and keeps the app from attaching any video or audio preroll, so playback begins with no ads.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "pt.rtp.play",
+          "name": "RTP Play",
           "description": null,
           "apkFileType": "APKM",
           "appIconColor": "#1E9B4E",
@@ -464,7 +729,14 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.0.70",
+              "version": "2.0.75",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "2.0.76",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -564,7 +836,34 @@
       "compatiblePackages": [
         {
           "packageName": "pt.rtp.play",
-          "name": "RTP Play (Android TV)",
+          "name": "RTP Play",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#1E9B4E",
+          "signatures": null,
+          "formFactor": "TV",
+          "targets": [
+            {
+              "version": "1.0.70",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove tracking SDKs",
+      "description": "Stops the Gemius, Conviva and Chartbeat analytics from initialising or sending, so no audience, playback or usage tracking leaves the device.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "pt.rtp.play",
+          "name": "RTP Play",
           "description": null,
           "apkFileType": "APKM",
           "appIconColor": "#1E9B4E",
@@ -572,7 +871,48 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.0.70",
+              "version": "2.0.75",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "2.0.76",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Restore content loading",
+      "description": "A repackaged build otherwise fails to load content and video. This restores normal loading and playback.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "pt.rtp.play",
+          "name": "RTP Play",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#1E9B4E",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.0.75",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "2.0.76",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,

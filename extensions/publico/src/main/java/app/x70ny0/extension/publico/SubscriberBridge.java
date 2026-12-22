@@ -421,6 +421,20 @@ public final class SubscriberBridge {
         }
     }
 
+    /** The installed app's own version, so the request matches what the app itself would send. */
+    @SuppressWarnings("deprecation")
+    private static String appVersionQuery() {
+        String name = "3.5.0";
+        int build = 191;
+        try {
+            android.content.pm.PackageInfo info =
+                appContext.getPackageManager().getPackageInfo(appContext.getPackageName(), 0);
+            if (info.versionName != null && info.versionName.matches("[0-9.]+")) name = info.versionName;
+            if (info.versionCode > 0) build = info.versionCode;
+        } catch (Throwable ignored) {}
+        return "&appVersion=" + name + "&appBuild=" + build;
+    }
+
     private static String fetchAnonymousToken() {
         HttpURLConnection conn = null;
         try {
@@ -428,7 +442,7 @@ public final class SubscriberBridge {
             String url = "https://apps.publico.pt/api/v3/configuration"
                 + "?apiKey=D0F32FA5-3E05-4164-AFDB-5AE20E6EE7EA"
                 + "&deviceId=" + deviceId
-                + "&platform=android&platformType=Smartphone&appVersion=3.5.0&appBuild=191"
+                + "&platform=android&platformType=Smartphone" + appVersionQuery()
                 + "&appTrackingTransparencyPermission=false";
             conn = (HttpURLConnection) new URL(url).openConnection();
             conn.setConnectTimeout(8000);

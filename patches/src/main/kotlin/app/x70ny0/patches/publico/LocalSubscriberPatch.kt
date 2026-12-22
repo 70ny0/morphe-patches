@@ -25,6 +25,7 @@ private const val NETWORKING_MODULE = "Lcom/facebook/react/modules/network/Netwo
 private const val OK_HTTP_CLIENT = "Lokhttp3/OkHttpClient;"
 private const val WEB_VIEW_CLIENT = "Lcom/reactnativecommunity/webview/RNCWebViewClient;"
 private const val RN_PDF = "Lpt/publico/android/RNPdf;"
+private const val MAIN_ACTIVITY = "Lpt/publico/android/MainActivity;"
 
 private const val WEB_VIEW = "Landroid/webkit/WebView;"
 private const val WEB_REQUEST = "Landroid/webkit/WebResourceRequest;"
@@ -43,8 +44,8 @@ val localSubscriberPatch = patch(
     name = "Local subscriber",
     description = "Opens subscriber articles with no account: A local subscriber profile that " +
         "exists only on the device, an anonymous API token the app keeps using, full article " +
-        "text in place of the paywall, print-edition covers that open the e-reader, and no ad " +
-        "or tracker requests from the app or its WebView.",
+        "text in place of the paywall, print-edition covers that open the e-reader, a back button that " +
+        "returns to the previous page, and no ad or tracker requests from the app or its WebView.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_PUBLICO)
@@ -157,6 +158,34 @@ val localSubscriberPatch = patch(
                 invoke-static { p1, p2 }, $ARTICLE_WEB_VIEW->shouldInterceptRequest($WEB_VIEW$STRING)$WEB_RESPONSE
                 move-result-object v0
                 return-object v0
+            """.trimIndent(),
+        )
+
+        // Articles open in the same WebView as the start page, so the back button goes one page
+        // back there. The app's own handling runs first, and it closes only from a start page.
+        method(MAIN_ACTIVITY, "onCreate", "V", "Landroid/os/Bundle;").apply {
+            addInstructionsAtControlFlowLabel(
+                indexOfOnly("return") { it.opcode == Opcode.RETURN_VOID },
+                "invoke-static { p0 }, $ARTICLE_WEB_VIEW->attach(Landroid/app/Activity;)V",
+            )
+        }
+        Fingerprint(
+            definingClass = MAIN_ACTIVITY,
+            name = "getMainComponentName",
+            returnType = STRING,
+            parameters = listOf(),
+        ).classDef.addMethod(
+            "invokeDefaultOnBackPressed",
+            listOf(AccessFlags.PUBLIC),
+            "V",
+            listOf(),
+            """
+                invoke-static { }, $ARTICLE_WEB_VIEW->goBack()Z
+                move-result v0
+                if-nez v0, :stay
+                invoke-super { p0 }, Lcom/facebook/react/ReactActivity;->invokeDefaultOnBackPressed()V
+                :stay
+                return-void
             """.trimIndent(),
         )
 

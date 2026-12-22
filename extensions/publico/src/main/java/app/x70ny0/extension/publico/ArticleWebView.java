@@ -70,7 +70,72 @@ public final class ArticleWebView {
 
     private ArticleWebView() {}
 
+    // The WebViews the app has shown pages in. Held weakly, so a closed screen is not kept alive.
+    private static final java.util.Set<WebView> webViews =
+        java.util.Collections.newSetFromMap(new java.util.WeakHashMap<WebView, Boolean>());
+
+    private static void track(WebView view) {
+        if (view == null) return;
+        synchronized (webViews) { webViews.add(view); }
+    }
+
+    /**
+     * Registers for the back button with the system. An app that targets Android 16 is no longer
+     * told about a back press unless it registers, and the system closes it instead.
+     */
+    public static void attach(final android.app.Activity activity) {
+        if (activity == null || android.os.Build.VERSION.SDK_INT < 33) return;
+        try {
+            activity.getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                android.window.OnBackInvokedDispatcher.PRIORITY_OVERLAY,
+                new android.window.OnBackInvokedCallback() {
+                    @Override
+                    public void onBackInvoked() {
+                        // The app's own handling runs first and falls back to goBack() below.
+                        try {
+                            activity.onBackPressed();
+                        } catch (Throwable t) {
+                            Log.e("x70ny0", "back press failed", t);
+                        }
+                    }
+                });
+        } catch (Throwable t) {
+            Log.e("x70ny0", "back registration failed", t);
+        }
+    }
+
+    /**
+     * Called when the app is about to handle the back button by closing. Goes one page back in
+     * the visible WebView when it shows anything other than a start page.
+     *
+     * @return True when a page was navigated back, so the app must stay open.
+     */
+    public static boolean goBack() {
+        try {
+            if (android.os.Looper.myLooper() != android.os.Looper.getMainLooper()) return false;
+            WebView[] views;
+            synchronized (webViews) { views = webViews.toArray(new WebView[0]); }
+            for (WebView view : views) {
+                if (view == null || !view.isAttachedToWindow() || !view.isShown()) continue;
+                if (!view.canGoBack()) continue;
+                String url = view.getUrl();
+                if (url == null || !isPublicoUrl(url)) continue;
+                String path = Uri.parse(url).getPath();
+                if (path == null) path = "/";
+                if (path.length() > 1 && path.endsWith("/")) path = path.substring(0, path.length() - 1);
+                if (path.isEmpty() || path.equals("/") || path.equals("/home") || path.equals("/jogos")) continue;
+                Log.d("x70ny0", "back from " + path);
+                view.goBack();
+                return true;
+            }
+        } catch (Throwable t) {
+            Log.e("x70ny0", "back failed", t);
+        }
+        return false;
+    }
+
     public static void onPageStarted(WebView view, String url) {
+        track(view);
         if (view == null || url == null || !isPublicoUrl(url)) return;
         try {
             view.evaluateJavascript(loadEarlyJs(view), null);

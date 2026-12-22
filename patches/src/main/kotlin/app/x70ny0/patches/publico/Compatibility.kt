@@ -7,7 +7,8 @@ import app.morphe.patcher.patch.Compatibility
 // Público is a React Native phone app that shows its articles in a WebView. It ships as one APK.
 //
 // The SDK and React Native classes keep their names. The OkHttp classes keep their names too
-// (okhttp3). Only the app's own screens are pinned to 3.5.0, through the RNPdf hooks.
+// (okhttp3). The app's own screens hooked through the RNPdf classes are byte-identical across
+// 3.5.0 and 3.5.2, so both versions take the same patches.
 val COMPATIBILITY_PUBLICO = Compatibility(
     name = "Público",
     packageName = "pt.publico.android",
@@ -15,6 +16,7 @@ val COMPATIBILITY_PUBLICO = Compatibility(
     appIconColor = 0xD51317,
     targets = listOf(
         AppTarget(version = "3.5.0", minSdk = 24),
+        AppTarget(version = "3.5.2", minSdk = 24),
     ),
 )
 

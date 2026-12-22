@@ -34,7 +34,8 @@ fi
 
 echo "==> Building patches bundle"
 ./gradlew buildAndroid --no-daemon -q
-MPP="$(ls "$REPO"/patches/build/libs/patches-*.mpp | sort -V | tail -1)"
+# The patch bundle only, never the -sources or -javadoc artifacts the build also leaves behind.
+MPP="$(ls "$REPO"/patches/build/libs/patches-*.mpp | grep -vE '\-(sources|javadoc)\.mpp$' | sort -V | tail -1)"
 
 OUT_DIR="$REPO/build/local-test"
 mkdir -p "$OUT_DIR"

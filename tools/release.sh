@@ -40,7 +40,9 @@ echo "==> Building the signed patches file"
 rm -f patches/build/libs/*.mpp
 # The key is passed through the environment only, never written into the tree.
 MORPHE_SIGNING_KEY="$(cat "$MORPHE_KEY")" ./gradlew buildAndroid --no-daemon -q
-MPP="$(ls "$REPO"/patches/build/libs/patches-*.mpp | sort -V | tail -1)"
+# The patch bundle is named for the version just built, never the -sources or -javadoc artifacts.
+MPP="$REPO/patches/build/libs/patches-$VER.mpp"
+[ -f "$MPP" ] || { echo "Build did not produce $MPP" >&2; exit 1; }
 grep -aq "MorpheSig1" "$MPP" || { echo "Build did not sign $MPP" >&2; exit 1; }
 ASSET="patches-$VER.mpp"
 cp "$MPP" "$REPO/$ASSET"

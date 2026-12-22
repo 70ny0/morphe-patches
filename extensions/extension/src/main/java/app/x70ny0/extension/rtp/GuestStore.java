@@ -132,6 +132,31 @@ public final class GuestStore {
         return "{}";
     }
 
+    private static String lastPathSegment(String path) {
+        String clean = path == null ? "" : path;
+        int query = clean.indexOf('?');
+        if (query >= 0) {
+            clean = clean.substring(0, query);
+        }
+        while (clean.endsWith("/")) {
+            clean = clean.substring(0, clean.length() - 1);
+        }
+        int slash = clean.lastIndexOf('/');
+        return slash >= 0 ? clean.substring(slash + 1) : clean;
+    }
+
+    private static boolean isDigits(String s) {
+        if (s == null || s.length() == 0) {
+            return false;
+        }
+        for (int i = 0; i < s.length(); i++) {
+            if (!Character.isDigit(s.charAt(i))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     private static String filterWatched(Context ctx, String path) {
         try {
             String clean = path;
@@ -178,9 +203,14 @@ public final class GuestStore {
                 }
                 return "{}";
             }
-            if (lower.contains("/watch/") || lower.startsWith("watch/") || lower.endsWith("/watching") || lower.endsWith("/watching/") || lower.startsWith("watching")) {
+            if (lower.contains("watch")) {
                 if ("GET".equals(m)) {
-                    if (lower.contains("/watch/") || lower.startsWith("watch/")) {
+                    // Callers use "watching", "watching/" or "watching/play" (the project) for the
+                    // whole list, and "watch/<id>" for one program. Only a trailing numeric id is a
+                    // per-program lookup; anything else (a project like "play", or no tail) is the
+                    // full list.
+                    String seg = lastPathSegment(lower);
+                    if (isDigits(seg)) {
                         return filterWatched(ctx, p);
                     }
                     return getArray(ctx, KEY_WATCH);

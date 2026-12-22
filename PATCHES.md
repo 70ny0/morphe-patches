@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.0.1** (`main`) · **22 patches** across **5 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.1.0** (`main`) · **22 patches** across **5 apps** · back to [README](README.md)
 
 ---
 
@@ -35,11 +35,11 @@
 
 ## Público (pt.publico.android)
 
-**Supported versions:** `3.5.0`
+**Supported versions:** `3.5.0` `3.5.2`
 
 | Patch | Details |
 |---|---|
-| **Local subscriber** | Opens subscriber articles with no account: A local subscriber profile that exists only on the device, an anonymous API token the app keeps using, full article text in place of the paywall, print-edition covers that open the e-reader, and no ad or tracker requests from the app or its WebView. |
+| **Local subscriber** | Opens subscriber articles with no account: A local subscriber profile that exists only on the device, an anonymous API token the app keeps using, full article text in place of the paywall, print-edition covers that open the e-reader, a back button that returns to the previous page, and no ad or tracker requests from the app or its WebView. |
 | **Remove Firebase and analytics** | Neutralises Firebase Analytics, Crashlytics, Messaging, In-App Messaging, Sessions and DataTransport, so no analytics, crash reports or push tokens are collected or sent. |
 
 ---

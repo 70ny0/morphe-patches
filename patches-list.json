@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "patches": [
     {
       "name": "Allow emulator registration",
@@ -757,38 +757,6 @@
     },
     {
       "name": "Local profile",
-      "description": "Starts the app on the home screen with a local session so content opens without an account.",
-      "default": true,
-      "category": null,
-      "compatiblePackages": [
-        {
-          "packageName": "pt.sporttv.app",
-          "name": "Sport TV",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": null,
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "10.1.0",
-              "versionCodes": {
-                "ARM64_V8A": 10010000,
-                "ARMEABI_V7A": 10010000,
-                "X86_64": 10010000,
-                "X86": 10010000
-              },
-              "isExperimental": false,
-              "minSdk": 24,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Local profile",
       "description": "Opens straight to the home screen with no consent prompt and no account: A local profile on the device, no region or rights blocks, no ads or pre-rolls, and favorites and continue watching kept on the device.",
       "default": true,
       "category": null,
@@ -1310,38 +1278,6 @@
       "options": []
     },
     {
-      "name": "Remove Firebase and analytics",
-      "description": "Turns off Firebase Analytics and Crashlytics data collection, so no analytics or crash reports are collected or sent. Push notifications are left working.",
-      "default": true,
-      "category": null,
-      "compatiblePackages": [
-        {
-          "packageName": "pt.sporttv.app",
-          "name": "Sport TV",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": null,
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "10.1.0",
-              "versionCodes": {
-                "ARM64_V8A": 10010000,
-                "ARMEABI_V7A": 10010000,
-                "X86_64": 10010000,
-                "X86": 10010000
-              },
-              "isExperimental": false,
-              "minSdk": 24,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "Remove ads",
       "description": "Stops Google Mobile Ads from starting and removes its components, the advertising ID permissions and the ad configuration from the app, so no ad is requested or shown.",
       "default": true,
@@ -1592,70 +1528,6 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "Phone and tablet"
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Remove ads",
-      "description": "Turns off display ads and in-stream video ads at the app's own ad gate, and stops the Google Mobile Ads SDK from starting, so nothing is requested, loaded or sent.",
-      "default": true,
-      "category": null,
-      "compatiblePackages": [
-        {
-          "packageName": "pt.sporttv.app",
-          "name": "Sport TV",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": null,
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "10.1.0",
-              "versionCodes": {
-                "ARM64_V8A": 10010000,
-                "ARMEABI_V7A": 10010000,
-                "X86_64": 10010000,
-                "X86": 10010000
-              },
-              "isExperimental": false,
-              "minSdk": 24,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Remove ads and tracking",
-      "description": "Answers ad and tracker requests with an empty response, on both the React Native network client and the reader WebView, and silences the native comScore, Adobe and Firebase analytics bridges. API and content requests to the newspaper backend are left untouched.",
-      "default": true,
-      "category": null,
-      "compatiblePackages": [
-        {
-          "packageName": "pt.abola.android.stdviewer",
-          "name": "A Bola",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": null,
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "3.32.05",
-              "versionCodes": {
-                "ARM64_V8A": 2026032556,
-                "ARMEABI_V7A": 2026032556,
-                "X86_64": 2026032556,
-                "X86": 2026032556
-              },
-              "isExperimental": false,
-              "minSdk": 24,
-              "description": null
             }
           ]
         }
@@ -1917,38 +1789,6 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "Phone and tablet"
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Remove consent prompt",
-      "description": "Suppresses the OneTrust consent banner and stops the OneTrust SDK from downloading its consent configuration, so no consent dialog is shown and OneTrust is never contacted.",
-      "default": true,
-      "category": null,
-      "compatiblePackages": [
-        {
-          "packageName": "pt.sporttv.app",
-          "name": "Sport TV",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": null,
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "10.1.0",
-              "versionCodes": {
-                "ARM64_V8A": 10010000,
-                "ARMEABI_V7A": 10010000,
-                "X86_64": 10010000,
-                "X86": 10010000
-              },
-              "isExperimental": false,
-              "minSdk": 24,
-              "description": null
             }
           ]
         }
@@ -2293,38 +2133,6 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "Phone and tablet"
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Remove tracking",
-      "description": "Stops the Facebook SDK from phoning graph.facebook.com at launch for app settings, gatekeeper or event reporting.",
-      "default": true,
-      "category": null,
-      "compatiblePackages": [
-        {
-          "packageName": "pt.sporttv.app",
-          "name": "Sport TV",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": null,
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "10.1.0",
-              "versionCodes": {
-                "ARM64_V8A": 10010000,
-                "ARMEABI_V7A": 10010000,
-                "X86_64": 10010000,
-                "X86": 10010000
-              },
-              "isExperimental": false,
-              "minSdk": 24,
-              "description": null
             }
           ]
         }

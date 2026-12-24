@@ -1,16 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.2.0** (`main`) · **81 patches** across **13 apps** · back to [README](README.md)
-
----
-
-## A Bola (pt.abola.android.stdviewer)
-
-**Supported versions:** `3.32.05`
-
-| Patch | Details |
-|---|---|
-| **Remove ads and tracking** | Answers ad and tracker requests with an empty response, on both the React Native network client and the reader WebView, and silences the native comScore, Adobe and Firebase analytics bridges. API and content requests to the newspaper backend are left untouched. |
+> Generated from `patches-list.json` — **v1.3.0** (`main`) · **75 patches** across **11 apps** · back to [README](README.md)
 
 ---
 
@@ -157,20 +147,6 @@
 | **Remove ads** | Stops the Google Mobile Ads SDK from starting, blocks its AppMeasurement task, and drops the preroll ad tag from media playback. |
 | **Remove consent prompt** | Skips the first-run Didomi privacy consent and preferences screens, so the app opens straight to its content with no consent prompt and no Didomi network traffic. |
 | **Remove tracking** | Disables the Gemius and Conviva analytics SDKs and the app's SSO telemetry, so no audience, playback or usage tracking is initialised or sent. |
-
----
-
-## Sport TV (pt.sporttv.app)
-
-**Supported versions:** `10.1.0`
-
-| Patch | Details |
-|---|---|
-| **Local profile** | Starts the app on the home screen with a local session so content opens without an account. |
-| **Remove Firebase and analytics** | Turns off Firebase Analytics and Crashlytics data collection, so no analytics or crash reports are collected or sent. Push notifications are left working. |
-| **Remove ads** | Turns off display ads and in-stream video ads at the app's own ad gate, and stops the Google Mobile Ads SDK from starting, so nothing is requested, loaded or sent. |
-| **Remove consent prompt** | Suppresses the OneTrust consent banner and stops the OneTrust SDK from downloading its consent configuration, so no consent dialog is shown and OneTrust is never contacted. |
-| **Remove tracking** | Stops the Facebook SDK from phoning graph.facebook.com at launch for app settings, gatekeeper or event reporting. |
 
 ---
 
